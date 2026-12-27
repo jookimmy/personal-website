@@ -16,8 +16,10 @@ const tabs = Object.values(import.meta.glob('../pages/*.md', { eager: true }))
   .sort((a, b) => a.order - b.order);
 // The Writing tab only appears once there is a post to list.
 const hasPosts = (await getPosts()).length > 0;
-const nav = [...(hasPosts ? [{ href: '/writing/', label: 'Writing' }] : []), ...tabs];
+const nav = [{ href: '/', label: 'Home' }, ...(hasPosts ? [{ href: '/writing/', label: 'Writing' }] : []), ...tabs];
 const path = Astro.url.pathname.replace(/\/?$/, '/');
+// Every path starts with "/", so Home only counts as current on an exact match.
+const isCurrent = (href) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
 <!doctype html>
@@ -54,7 +56,7 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
         <div class="menu">
           <nav aria-label="Main">
             {nav.map(({ href, label }) => (
-              <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
+              <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a>
             ))}
           </nav>
           <Socials />

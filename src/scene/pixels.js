@@ -9,13 +9,13 @@ export function rng(seed) {
 }
 
 // Each letter is one pixel and picks a color from a palette:
-// h hair, s skin, b blush, e eyes, m mouth, r scarf, t top, p pants, k shoes
+// h hair, l shine in the hair, s skin, b blush, e eyes, m mouth, r scarf, t top, q quilting on the top, p pants, k shoes
 const POSES = {
   back: [
     '...h..h.h....',
     '..hhhhhhhh...',
-    '.hhhhhhhhhh..',
-    'hhhhhhhhhhhh.',
+    '.hhhlllhhh..',
+    'hhhlhhhllhhh.',
     '.hhhhhhhhhhh.',
     '.hhhhhhhhhh..',
     '.hhhhhhhhhh..',
@@ -31,8 +31,8 @@ const POSES = {
   cheer: [
     '...h..h.h....',
     '..hhhhhhhh...',
-    '.hhhhhhhhhh..',
-    'hhhhhhhhhhhh.',
+    '.hhhlllhhh..',
+    'hhhlhhhllhhh.',
     '.hhhhhhhhhhh.',
     '.hhhhshhshh..',
     '.hhssssssss..',
@@ -47,10 +47,46 @@ const POSES = {
     '....pp.pp....',
     '....kk.kk....',
   ],
+  longHairBack: [
+    '....hhhhh....',
+    '...hhhhhhh...',
+    '..hhlllllhh..',
+    '..hllhlhllh..',
+    '..hhhhhhhhh..',
+    '..hhhhhhhhh..',
+    '..hhhhhhhhh..',
+    '..hhhhhhhhh..',
+    '..thhhhhhht..',
+    '.ttthhhhhttt.',
+    '.tqthhhhhtqt.',
+    '.ttqqhhhqqtt.',
+    '..ppppppppp..',
+    '.kpppppppppk.',
+  ],
+  longHairCheer: [
+    '....hhhhh....',
+    '...hhhhhhh...',
+    '..hhlllhhhh..',
+    '..hhhhhshhh..',
+    '..hhhsssshh..',
+    '..hsssssssh..',
+    '..hsessseshh.',
+    '..hbsssssbhh.',
+    '..hhssmmshhh.',
+    '..hhhssshhh..',
+    '..hhtttttht..',
+    '..hhqqqqqhtt.',
+    '..hhttttthss.',
+    '...hqqqqq....',
+    '....pp.pp....',
+    '....pp.pp....',
+    '....kk.kk....',
+  ],
 };
 
 const BASE = { s: '#ffd9b8', b: '#ffab94', e: OUTLINE, m: '#c2413a', k: '#4a2a1c' };
-export const HERO = { ...BASE, h: '#5b4bab', s: '#ffcf9c', r: '#ff4b3e', t: '#fff6e6', p: '#3a5bd9' };
+export const HERO = { ...BASE, h: '#25232e', l: '#565468', s: '#ffcf9c', r: '#ff4b3e', t: '#fff6e6', p: '#3a5bd9' };
+export const GIRLFRIEND = { ...BASE, h: '#30263f', l: '#5f4d70', s: '#ffd6ae', t: '#fbf0cf', q: '#dcc99c', p: '#4a4560' };
 export const FRIENDS = [
   { h: '#d9d4e8', t: '#7a55d6', p: '#2b2a4a', r: '#8ce0ff' },
   { h: '#ef7fa6', t: '#e9eef7', p: '#5a3f8a', r: '#ff9ecb' },
@@ -76,7 +112,7 @@ function sprite(pose, palette, flip) {
     rows.forEach((row, y) =>
       [...row].forEach((letter, x) => {
         if (letter === '.') return;
-        g.fillStyle = pass === 'outline' ? OUTLINE : palette[letter];
+        g.fillStyle = pass === 'outline' ? OUTLINE : (palette[letter] ?? palette.h); // no shine color, just hair
         if (pass === 'fill') return g.fillRect(x + 1, y + 1, 1, 1);
         g.fillRect(x, y + 1, 3, 1);
         g.fillRect(x + 1, y, 1, 3);

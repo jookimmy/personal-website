@@ -18,6 +18,6 @@ draft: true   # optional: visible in dev, left out of the build
 
 **Add a tab:** add a Markdown file to `src/pages/`, and it appears in the menu. Copy `about.md`; `order` sets its position.
 
-**Change your name or intro:** `src/site.js`
+**Change your name, intro or social links:** `src/site.js`. The links in the About text are in `src/pages/about.md`.
 
 **Change the scene:** `src/scene/desert.js` for the desert (day and night colors are in `LOOKS`), `src/scene/meteor.js` for what happens when you click the name, `src/scene/pixels.js` for the characters. Day runs from 6am to 6pm on the visitor's clock, set in `src/layouts/Base.astro`.

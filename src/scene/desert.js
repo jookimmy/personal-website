@@ -167,7 +167,7 @@ function build() {
 
 // Stars stay out from behind the words.
 function measureText() {
-  textBoxes = [...document.querySelectorAll('.name, nav, .page main')].map((el) => el.getBoundingClientRect());
+  textBoxes = [...document.querySelectorAll('.name, .menu, .page main')].map((el) => el.getBoundingClientRect());
   textEnd = document.querySelector('main').getBoundingClientRect().bottom + scrollY;
 }
 const behindText = (x, y) =>

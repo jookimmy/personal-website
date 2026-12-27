@@ -32,9 +32,13 @@ function drawDissolve(g, progress) {
   g.fillRect(0, 0, g.canvas.width, g.canvas.height);
 }
 
-// Copies every visible letter into its own element, exactly where it already sits.
+// Copies every visible letter and logo into its own element, exactly where it already sits.
 function liftLetters(layer, pixel) {
   const letters = [];
+  const lift = (el, box) => {
+    layer.append(el);
+    letters.push({ el, homeX: box.left / pixel, homeY: box.top / pixel, turn: 0, spin: (Math.random() - 0.5) * 900 });
+  };
   const walker = document.createTreeWalker(document.querySelector('.page'), NodeFilter.SHOW_TEXT);
   const range = document.createRange();
   while (walker.nextNode() && letters.length < 1500) {
@@ -52,9 +56,15 @@ function liftLetters(layer, pixel) {
       Object.assign(el.style, {
         position: 'absolute', left: `${box.left}px`, top: `${box.top}px`, font, color, lineHeight: `${box.height}px`,
       });
-      layer.append(el);
-      letters.push({ el, homeX: box.left / pixel, homeY: box.top / pixel, turn: 0, spin: (Math.random() - 0.5) * 900 });
+      lift(el, box);
     }
+  }
+  for (const svg of document.querySelectorAll('.page svg')) {
+    const box = svg.getBoundingClientRect();
+    if (box.bottom < 0) continue;
+    const el = svg.cloneNode(true);
+    Object.assign(el.style, { position: 'absolute', left: `${box.left}px`, top: `${box.top}px`, color: getComputedStyle(svg).color });
+    lift(el, box);
   }
   return letters;
 }

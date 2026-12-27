@@ -4,7 +4,7 @@ export const site = {
   tabTitle: 'joowon',
   // The title shown when someone shares a link to the site.
   previewTitle: "joowon's personal website",
-  description: 'just a person whos too curious to stay still',
+  description: 'just a person who’s too curious to stay still',
   intro: 'hi, i’m joowon, currently co-founder and ceo @',
   company: { name: 'Melius', url: 'https://melius.com' },
   // The logos at the top of every page. `icon` is an SVG path drawn on a 24 by 24 grid.

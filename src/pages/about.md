@@ -4,4 +4,4 @@ title: About
 order: 1
 ---
 
-The longer version goes here: what I’m working on, what I care about, and how to reach me.
+want to get in touch? dm me on [LinkedIn](https://www.linkedin.com/in/jookimmy/) or [X](https://x.com/n0w00j).

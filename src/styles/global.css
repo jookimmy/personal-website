@@ -49,9 +49,13 @@ header {
   gap: 4px 22px;
   margin-bottom: clamp(32px, 9vh, 90px);
 }
-nav { display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--soft); }
-nav a { transition: color 0.2s; }
-nav a:hover, nav [aria-current] { color: var(--ink); }
+.menu { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; color: var(--soft); }
+nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.socials { display: flex; gap: 4px; list-style: none; padding: 0; margin-right: -6px; }
+.socials a { display: block; padding: 6px; }
+.socials svg { display: block; }
+.menu a { transition: color 0.2s; }
+.menu a:hover, nav [aria-current] { color: var(--ink); }
 
 .lead { font-size: 19.5px; font-weight: 400; line-height: 1.55; margin-bottom: clamp(18px, 3.6vh, 34px); text-wrap: pretty; }
 

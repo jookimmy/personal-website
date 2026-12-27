@@ -3,6 +3,16 @@
   --bg: #141637;
   --ink: #fdf3e3;
   --soft: #b9b6e0;
+  --code: #2b2b66;
+  --line: #45417f;
+}
+[data-time='day'] {
+  color-scheme: light;
+  --bg: #a4d9e8;
+  --ink: #2c1a33;
+  --soft: #51405f;
+  --code: #f3e3c3;
+  --line: #a08c8c;
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -18,18 +28,17 @@ ul.posts { list-style: none; padding: 0; }
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 3px; }
-::selection { background: #ffb84d; color: var(--bg); }
+::selection { background: #ffb84d; color: #141637; }
 
-/* The scene: sky and far hills sit behind the page, the near hill in front of it. */
+/* The scene: sky and dunes sit behind the page, the nearest sand in front of it. */
 canvas { position: fixed; top: 0; left: 0; image-rendering: pixelated; }
 #scene-front { z-index: 2; pointer-events: none; }
 .page {
   position: relative;
   z-index: 1;
-  max-width: 600px;
-  margin: 0 auto;
-  padding: clamp(28px, 7vh, 80px) 24px max(270px, 46vh);
+  padding: 24px 24px max(270px, 46vh);
 }
+main { max-width: 552px; margin: 0 auto; }
 [data-reading] .page { padding-bottom: 190px; }
 
 header {
@@ -38,9 +47,8 @@ header {
   justify-content: space-between;
   align-items: baseline;
   gap: 4px 22px;
-  margin-bottom: clamp(22px, 6vh, 60px);
+  margin-bottom: clamp(32px, 9vh, 90px);
 }
-.name { font-weight: 700; }
 nav { display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--soft); }
 nav a { transition: color 0.2s; }
 nav a:hover, nav [aria-current] { color: var(--ink); }
@@ -67,8 +75,8 @@ article :is(ul, ol) { padding-left: 1.3em; }
 article blockquote { padding-left: 18px; border-left: 3px solid #5b4bab; color: var(--soft); }
 article img { max-width: 100%; height: auto; border-radius: 6px; }
 article :is(code, pre) { font-family: ui-monospace, Menlo, monospace; font-size: 0.88em; }
-article :not(pre) > code { background: #2b2b66; padding: 2px 5px; border-radius: 4px; }
+article :not(pre) > code { background: var(--code); padding: 2px 5px; border-radius: 4px; }
 article pre { padding: 16px; border-radius: 8px; overflow-x: auto; line-height: 1.6; }
-article hr { border: 0; border-top: 1px solid #45417f; margin: 2em 0; }
+article hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

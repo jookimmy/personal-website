@@ -93,6 +93,29 @@ export function drawPerson(g, pose, palette, x, y, flip = false) {
   g.drawImage(s, Math.round(x - s.width / 2), Math.round(y - s.height + 1));
 }
 
+// l is the lit edge, c is the rest
+const CACTI = {
+  tall: [
+    '....lcc....', '...lcccc...', '...lcccc...', '...lcccc.lc', '...lcccc.lc', 'lc.lcccc.lc', 'lc.lcccc.lc', 'lc.lcccc.lc',
+    'lc.lccccccc', 'lccccccccc.', '.cccccc....', '...lcccc...', '...lcccc...', '...lcccc...', '...lcccc...', '...lcccc...',
+    '...lcccc...', '...lcccc...', '...lcccc...',
+  ],
+  small: ['..lc...', '..lc...', '..lc.lc', 'l.lc.lc', 'l.lcccc', 'lccc...', '..lc...', '..lc...', '..lc...'],
+};
+// x is the middle of the trunk, y is the row it stands on.
+export function drawCactus(g, size, [dark, lit], x, y) {
+  const rows = CACTI[size];
+  const left = Math.round(x) - (rows[0].length >> 1);
+  const top = Math.round(y) - rows.length;
+  rows.forEach((row, j) =>
+    [...row].forEach((letter, i) => {
+      if (letter === '.') return;
+      g.fillStyle = letter === 'l' ? lit : dark;
+      g.fillRect(left + i, top + j, 1, 1);
+    }),
+  );
+}
+
 export class Scarf {
   points = [];
   update(x, y, wind, t) {

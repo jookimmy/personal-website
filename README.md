@@ -10,7 +10,7 @@ npm run build    # writes the finished site to dist/
 
 ```md
 ---
-title: You are not unique
+title: My first post
 date: 2026-12-26
 draft: true   # optional: visible in dev, left out of the build
 ---
@@ -20,4 +20,4 @@ draft: true   # optional: visible in dev, left out of the build
 
 **Change your name or intro:** `src/site.js`
 
-**Change the scene:** `src/scene/night.js` for the hill, `src/scene/pixels.js` for the characters.
+**Change the scene:** `src/scene/desert.js` for the desert (day and night colors are in `LOOKS`), `src/scene/meteor.js` for what happens when you click the name, `src/scene/pixels.js` for the characters. Day runs from 6am to 6pm on the visitor's clock, set in `src/layouts/Base.astro`.

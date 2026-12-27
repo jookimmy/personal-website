@@ -2,12 +2,13 @@
 import { navigate } from 'astro:transitions/client';
 import { Meteor } from './meteor.js';
 import {
-  FRIENDS, HERO, OUTLINE, Scarf, clamp, dither, ditheredGradient, drawCactus, drawHeartBubble, drawPerson, lerp, rng,
+  FRIENDS, GIRLFRIEND, HERO, OUTLINE, Scarf, clamp, dither, ditheredGradient, drawCactus, drawHeartBubble, drawPerson, lerp, rng,
 } from './pixels.js';
 
 const PIXEL = 3; // screen pixels per art pixel
 const STEP = 1 / 30;
 const HERO_AT = 0.72; // how far across the page the hero sits
+const BESIDE = 13; // art pixels from the hero to the girlfriend, on the side away from the scarf
 const MAX_FRIENDS = 14;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -173,7 +174,7 @@ const behindText = (x, y) =>
   textBoxes.some((r) => x > r.left - 12 && x < r.right + 12 && y > r.top - 6 && y < r.bottom + 8);
 
 function addFriend(x) {
-  const taken = (at) => Math.abs(at - W * HERO_AT) < 16 || friends.some((f) => Math.abs(f.x - at) < 13);
+  const taken = (at) => (at > W * HERO_AT - 16 && at < W * HERO_AT + BESIDE + 16) || friends.some((f) => Math.abs(f.x - at) < 13);
   let spot = x;
   for (let k = 0; k < 40 && taken(spot); k++) spot += (k % 2 ? 1 : -1) * (k + 1) * 3;
   friends.push({ x: clamp(spot, 8, W - 8), palette: FRIENDS[friendCount++ % FRIENDS.length], born: t });
@@ -314,10 +315,14 @@ function drawPeople() {
   }
   const y = nearHill(heroX) + 1;
   const happy = cheer > 0 && friends.length > 0;
-  if (time !== 'day') drawLantern(front, heroX + 10, y - 4);
+  const herX = heroX + BESIDE;
+  const herY = nearHill(herX) + 1;
+  const bounce = (phase) => (happy ? Math.abs(Math.sin(t * 9 + phase)) * 2 : 0);
+  if (time !== 'day') drawLantern(front, herX + 10, herY - 4);
+  drawPerson(front, happy ? 'longHairCheer' : 'longHairBack', GIRLFRIEND, herX, herY - bounce(0.8), happy);
   scarf.draw(front, HERO.r);
-  drawPerson(front, happy ? 'cheer' : 'back', HERO, heroX, y - (happy ? Math.abs(Math.sin(t * 9)) * 2 : 0));
-  if (happy) drawHeartBubble(front, heroX, y - 23);
+  drawPerson(front, happy ? 'cheer' : 'back', HERO, heroX, y - bounce(0));
+  if (happy) drawHeartBubble(front, heroX + BESIDE / 2, y - 23);
 }
 
 function draw() {

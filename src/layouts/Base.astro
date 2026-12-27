@@ -1,0 +1,50 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource/solway/latin-400.css';
+import '@fontsource/solway/latin-700.css';
+import '../styles/global.css';
+import { site } from '../site.js';
+
+// `reading` lowers the hills so long text has the page to itself.
+const { title, description = site.description, reading = false } = Astro.props;
+
+// Every Markdown file directly inside src/pages becomes a tab.
+const tabs = Object.values(import.meta.glob('../pages/*.md', { eager: true }))
+  .map((page) => ({ href: `${page.url}/`, label: page.frontmatter.title, order: page.frontmatter.order ?? 99 }))
+  .sort((a, b) => a.order - b.order);
+const nav = [{ href: '/writing/', label: 'Writing' }, ...tabs];
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} · ${site.name}` : site.name}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#141637" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <ClientRouter />
+  </head>
+  <body data-reading={reading ? '' : undefined}>
+    <canvas id="scene-back" aria-hidden="true" transition:persist></canvas>
+    <div class="page">
+      <header>
+        <a class="name" href="/">{site.name}</a>
+        <nav aria-label="Main">
+          {nav.map(({ href, label }) => (
+            <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+      </header>
+      <main><slot /></main>
+    </div>
+    <canvas id="scene-front" aria-hidden="true" transition:persist></canvas>
+    <script>
+      import '../scene/night.js';
+    </script>
+  </body>
+</html>

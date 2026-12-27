@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { site } from '../site.js';
+---
+
+<Base>
+  <h1 class="lead">{site.intro}</h1>
+  <PostList />
+</Base>

@@ -25,9 +25,10 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title ? `${title} · ${site.name}` : site.name}</title>
+    <title>{title ? `${title} · ${site.tabTitle}` : site.tabTitle}</title>
     <meta name="description" content={description} />
-    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:title" content={title ?? site.previewTitle} />
+    <meta property="og:site_name" content={site.previewTitle} />
     <meta property="og:description" content={description} />
     <meta name="theme-color" content="#141637" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

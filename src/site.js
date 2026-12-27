@@ -1,6 +1,6 @@
 export const site = {
   name: 'Joowon Kim',
-  description: 'Whatever you’re stuck on, someone has found the way out before.',
-  intro:
-    'Hi, I’m Joowon. Whatever you’re stuck on, someone has seen its shape before and found the way out. I write about that.',
+  description: 'co-founder and ceo @ Melius',
+  intro: 'hi, i’m joowon, currently co-founder and ceo @',
+  company: { name: 'Melius', url: 'https://melius.com' },
 };

@@ -5,6 +5,6 @@ import { site } from '../site.js';
 ---
 
 <Base>
-  <h1 class="lead">{site.intro}</h1>
+  <h1 class="lead">{site.intro} <a class="link" href={site.company.url}>{site.company.name}</a></h1>
   <PostList />
 </Base>

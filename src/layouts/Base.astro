@@ -4,6 +4,7 @@ import '@fontsource/solway/latin-400.css';
 import '@fontsource/solway/latin-700.css';
 import '../styles/global.css';
 import { site } from '../site.js';
+import { getPosts } from '../posts.js';
 
 // `reading` lowers the hills so long text has the page to itself.
 const { title, description = site.description, reading = false } = Astro.props;
@@ -12,7 +13,9 @@ const { title, description = site.description, reading = false } = Astro.props;
 const tabs = Object.values(import.meta.glob('../pages/*.md', { eager: true }))
   .map((page) => ({ href: `${page.url}/`, label: page.frontmatter.title, order: page.frontmatter.order ?? 99 }))
   .sort((a, b) => a.order - b.order);
-const nav = [{ href: '/writing/', label: 'Writing' }, ...tabs];
+// The Writing tab only appears once there is a post to list.
+const hasPosts = (await getPosts()).length > 0;
+const nav = [...(hasPosts ? [{ href: '/writing/', label: 'Writing' }] : []), ...tabs];
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 ---
 
@@ -27,6 +30,18 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
     <meta property="og:description" content={description} />
     <meta name="theme-color" content="#141637" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      // Day or night, by the visitor's own clock. Set before anything paints, and again after each page change.
+      const setTimeOfDay = () => {
+        const hour = new Date().getHours();
+        const day = hour >= 6 && hour < 18;
+        document.documentElement.dataset.time = day ? 'day' : 'night';
+        document.querySelector('meta[name="theme-color"]').content = day ? '#7cc4e4' : '#141637';
+      };
+      setTimeOfDay();
+      setInterval(setTimeOfDay, 30000);
+      document.addEventListener('astro:after-swap', setTimeOfDay);
+    </script>
     <ClientRouter />
   </head>
   <body data-reading={reading ? '' : undefined}>
@@ -44,7 +59,7 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
     </div>
     <canvas id="scene-front" aria-hidden="true" transition:persist></canvas>
     <script>
-      import '../scene/night.js';
+      import '../scene/desert.js';
     </script>
   </body>
 </html>
